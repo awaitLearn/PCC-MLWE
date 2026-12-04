@@ -1,0 +1,385 @@
+{
+  "description": "PCC-MLWE experimental Python microbenchmark; no security claims",
+  "generated_utc": "2026-12-04T01:41:16+00:00",
+  "environment": {
+    "python": "3.13.5",
+    "python_implementation": "CPython",
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cpu_count_reported": 5,
+    "time_source": "time.perf_counter_ns"
+  },
+  "root_seed": 20261204,
+  "method": "fresh keypair per trial; paired PKE seed/message for scalar/PCC; no warmup; wall-clock microbenchmarks",
+  "profiles": {
+    "poc": {
+      "parameters": {
+        "n": 16,
+        "k": 1,
+        "q": 3329,
+        "eta": 2,
+        "du": 12,
+        "dv": 10
+      },
+      "scalar": {
+        "trials": 1200,
+        "failures": 0,
+        "observed_failure_rate": 0.0,
+        "zero_failure_upper_95": 0.00249333,
+        "max_noise": 25,
+        "p99_noise": 20,
+        "ciphertext_bits": 352,
+        "ciphertext_bytes": 44,
+        "timing_us": {
+          "encrypt": {
+            "mean": 306.49,
+            "median": 285.43,
+            "p95": 388.1,
+            "min": 274.99,
+            "max": 1356.9
+          },
+          "decrypt": {
+            "mean": 34.87,
+            "median": 33.08,
+            "p95": 44.04,
+            "min": 26.52,
+            "max": 165.66
+          }
+        }
+      },
+      "pcc": {
+        "trials": 1200,
+        "failures": 0,
+        "observed_failure_rate": 0.0,
+        "zero_failure_upper_95": 0.00249333,
+        "max_noise": 25,
+        "p99_noise": 20,
+        "ciphertext_bits": 344,
+        "ciphertext_bytes": 43,
+        "timing_us": {
+          "encrypt": {
+            "mean": 304.16,
+            "median": 286.28,
+            "p95": 393.4,
+            "min": 276.52,
+            "max": 750.45
+          },
+          "decrypt": {
+            "mean": 37.95,
+            "median": 34.5,
+            "p95": 62.4,
+            "min": 27.31,
+            "max": 271.6
+          }
+        }
+      },
+      "saved_bits": 8,
+      "saved_bytes": 1,
+      "keygen_timing_us": {
+        "mean": 241.69,
+        "median": 227.67,
+        "p95": 307.36,
+        "min": 222.42,
+        "max": 802.97
+      },
+      "kem": {
+        "trials": 1200,
+        "failures": 0,
+        "observed_failure_rate": 0.0,
+        "encaps_timing_us": {
+          "mean": 342.46,
+          "median": 320.02,
+          "p95": 432.9,
+          "min": 307.64,
+          "max": 2003.5
+        },
+        "decaps_timing_us": {
+          "mean": 356.4,
+          "median": 336.59,
+          "p95": 440.85,
+          "min": 317.32,
+          "max": 1759.9
+        },
+        "shared_secret_bytes": 32,
+        "warning": "n<256: KEM is explicitly forced for research only"
+      }
+    },
+    "paper512": {
+      "parameters": {
+        "n": 256,
+        "k": 2,
+        "q": 3329,
+        "eta": 2,
+        "du": 10,
+        "dv": 4
+      },
+      "scalar": {
+        "trials": 10,
+        "failures": 0,
+        "observed_failure_rate": 0.0,
+        "zero_failure_upper_95": 0.25886555,
+        "max_noise": 228,
+        "p99_noise": 228,
+        "ciphertext_bits": 6144,
+        "ciphertext_bytes": 768,
+        "timing_us": {
+          "encrypt": {
+            "mean": 31928.22,
+            "median": 31527.81,
+            "p95": 34846.45,
+            "min": 30566.38,
+            "max": 34846.45
+          },
+          "decrypt": {
+            "mean": 6001.98,
+            "median": 5955.8,
+            "p95": 7198.67,
+            "min": 5467.88,
+            "max": 7198.67
+          }
+        }
+      },
+      "pcc": {
+        "trials": 10,
+        "failures": 0,
+        "observed_failure_rate": 0.0,
+        "zero_failure_upper_95": 0.25886555,
+        "max_noise": 436,
+        "p99_noise": 436,
+        "ciphertext_bits": 6016,
+        "ciphertext_bytes": 752,
+        "timing_us": {
+          "encrypt": {
+            "mean": 31875.13,
+            "median": 31532.69,
+            "p95": 34290.59,
+            "min": 30181.05,
+            "max": 34290.59
+          },
+          "decrypt": {
+            "mean": 5916.55,
+            "median": 5873.44,
+            "p95": 6865.35,
+            "min": 5423.7,
+            "max": 6865.35
+          }
+        }
+      },
+      "saved_bits": 128,
+      "saved_bytes": 16,
+      "keygen_timing_us": {
+        "mean": 23760.98,
+        "median": 22911.98,
+        "p95": 32186.53,
+        "min": 22111.72,
+        "max": 32186.53
+      },
+      "kem": {
+        "trials": 10,
+        "failures": 0,
+        "observed_failure_rate": 0.0,
+        "encaps_timing_us": {
+          "mean": 32620.77,
+          "median": 32506.08,
+          "p95": 35176.52,
+          "min": 31220.74,
+          "max": 35176.52
+        },
+        "decaps_timing_us": {
+          "mean": 38251.52,
+          "median": 37653.36,
+          "p95": 44967.85,
+          "min": 36329.49,
+          "max": 44967.85
+        },
+        "shared_secret_bytes": 32,
+        "warning": "experimental, unaudited; IND-CCA2 security has not been demonstrated"
+      }
+    },
+    "paper768": {
+      "parameters": {
+        "n": 256,
+        "k": 3,
+        "q": 3329,
+        "eta": 2,
+        "du": 10,
+        "dv": 4
+      },
+      "scalar": {
+        "trials": 10,
+        "failures": 0,
+        "observed_failure_rate": 0.0,
+        "zero_failure_upper_95": 0.25886555,
+        "max_noise": 230,
+        "p99_noise": 230,
+        "ciphertext_bits": 8704,
+        "ciphertext_bytes": 1088,
+        "timing_us": {
+          "encrypt": {
+            "mean": 61223.32,
+            "median": 60600.25,
+            "p95": 67885.16,
+            "min": 58548.28,
+            "max": 67885.16
+          },
+          "decrypt": {
+            "mean": 8569.72,
+            "median": 8421.1,
+            "p95": 9412.04,
+            "min": 8206.19,
+            "max": 9412.04
+          }
+        }
+      },
+      "pcc": {
+        "trials": 10,
+        "failures": 0,
+        "observed_failure_rate": 0.0,
+        "zero_failure_upper_95": 0.25886555,
+        "max_noise": 424,
+        "p99_noise": 424,
+        "ciphertext_bits": 8576,
+        "ciphertext_bytes": 1072,
+        "timing_us": {
+          "encrypt": {
+            "mean": 61048.77,
+            "median": 61037.25,
+            "p95": 63856.0,
+            "min": 57967.4,
+            "max": 63856.0
+          },
+          "decrypt": {
+            "mean": 8537.54,
+            "median": 8482.2,
+            "p95": 8997.98,
+            "min": 8164.18,
+            "max": 8997.98
+          }
+        }
+      },
+      "saved_bits": 128,
+      "saved_bytes": 16,
+      "keygen_timing_us": {
+        "mean": 48127.32,
+        "median": 48430.0,
+        "p95": 49313.87,
+        "min": 46240.01,
+        "max": 49313.87
+      },
+      "kem": {
+        "trials": 10,
+        "failures": 0,
+        "observed_failure_rate": 0.0,
+        "encaps_timing_us": {
+          "mean": 61684.46,
+          "median": 61115.09,
+          "p95": 66729.54,
+          "min": 59126.38,
+          "max": 66729.54
+        },
+        "decaps_timing_us": {
+          "mean": 69539.03,
+          "median": 69673.21,
+          "p95": 71835.21,
+          "min": 66123.71,
+          "max": 71835.21
+        },
+        "shared_secret_bytes": 32,
+        "warning": "experimental, unaudited; IND-CCA2 security has not been demonstrated"
+      }
+    },
+    "paper1024": {
+      "parameters": {
+        "n": 256,
+        "k": 4,
+        "q": 3329,
+        "eta": 2,
+        "du": 11,
+        "dv": 5
+      },
+      "scalar": {
+        "trials": 10,
+        "failures": 0,
+        "observed_failure_rate": 0.0,
+        "zero_failure_upper_95": 0.25886555,
+        "max_noise": 214,
+        "p99_noise": 214,
+        "ciphertext_bits": 12544,
+        "ciphertext_bytes": 1568,
+        "timing_us": {
+          "encrypt": {
+            "mean": 100786.59,
+            "median": 100120.83,
+            "p95": 105318.46,
+            "min": 95780.83,
+            "max": 105318.46
+          },
+          "decrypt": {
+            "mean": 12240.22,
+            "median": 11722.29,
+            "p95": 15743.03,
+            "min": 10620.34,
+            "max": 15743.03
+          }
+        }
+      },
+      "pcc": {
+        "trials": 10,
+        "failures": 0,
+        "observed_failure_rate": 0.0,
+        "zero_failure_upper_95": 0.25886555,
+        "max_noise": 278,
+        "p99_noise": 278,
+        "ciphertext_bits": 12416,
+        "ciphertext_bytes": 1552,
+        "timing_us": {
+          "encrypt": {
+            "mean": 102689.14,
+            "median": 100644.64,
+            "p95": 114947.7,
+            "min": 95252.77,
+            "max": 114947.7
+          },
+          "decrypt": {
+            "mean": 11500.3,
+            "median": 11432.33,
+            "p95": 12982.15,
+            "min": 10596.91,
+            "max": 12982.15
+          }
+        }
+      },
+      "saved_bits": 128,
+      "saved_bytes": 16,
+      "keygen_timing_us": {
+        "mean": 85838.53,
+        "median": 85798.69,
+        "p95": 88762.65,
+        "min": 82062.23,
+        "max": 88762.65
+      },
+      "kem": {
+        "trials": 10,
+        "failures": 0,
+        "observed_failure_rate": 0.0,
+        "encaps_timing_us": {
+          "mean": 101622.43,
+          "median": 99030.02,
+          "p95": 114128.21,
+          "min": 97241.7,
+          "max": 114128.21
+        },
+        "decaps_timing_us": {
+          "mean": 111442.2,
+          "median": 110471.67,
+          "p95": 117690.15,
+          "min": 109262.7,
+          "max": 117690.15
+        },
+        "shared_secret_bytes": 32,
+        "warning": "experimental, unaudited; IND-CCA2 security has not been demonstrated"
+      }
+    }
+  }
+}

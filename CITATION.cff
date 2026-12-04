@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this research implementation, please cite the software and original manuscript."
+title: "PCC-MLWE: Pairwise Checkerboard Compression for Module-LWE (Research Implementation)"
+type: software
+authors:
+  - family-names: Minasyan
+    given-names: Sergey
+    affiliation: Independent Researcher
+    email: portsidelearn@gmail.com
+version: 0.1.0
+date-released: 2026-12-04
+license: MIT
+keywords:
+  - post-quantum cryptography
+  - module-LWE
+  - ciphertext compression
