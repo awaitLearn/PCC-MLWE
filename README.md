@@ -15,7 +15,7 @@ Email: **portsidelearn@gmail.com**
 
 Based on the research manuscript:
 
-> Sergey Minasyan, *Pairwise Checkerboard Compression for Module-LWE Encryption* (2026), supplied as the accompanying `pcc_mlwe_2026.pdf` source document (not redistributed in the software archive).
+> Sergey Minasyan, *Pairwise Checkerboard Compression for Module-LWE Encryption* (2026).
 
 This repository is licensed under the **MIT License**, copyright **2026 Sergey Minasyan**; see [`LICENSE`](LICENSE).
 
